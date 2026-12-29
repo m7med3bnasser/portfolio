@@ -15,16 +15,21 @@
 <script>document.documentElement.className+=" js";</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
 <a class="skip" href="#work">Skip to work</a>
 
 <header class="hero">
   <div class="wrap">
     <p class="kicker reveal" style="--d:.02s"><span class="dot" aria-hidden="true"></span>Software engineer &middot; Cairo, Egypt</p>
-    <h1 class="reveal" style="--d:.09s">Mohamed<br>Abdelnasser</h1>
+    <h1 class="hero-name"><span class="line"><i>Mohamed</i></span><span class="line"><i>Abdelnasser</i></span></h1>
     <p class="lead reveal" style="--d:.17s">I build mobile and web apps that people actually use. Flutter for the apps, plain HTML, CSS and JavaScript for the web, Firebase and Supabase behind them.</p>
-    <p class="status reveal" style="--d:.25s">Currently studying <strong>CCNA</strong> and <strong>AWS cloud fundamentals</strong>. No certifications claimed yet.</p>
+    <div class="now reveal" style="--d:.25s">
+      <p><span class="now-label">Currently</span>Building and running emyay, and studying CCNA and AWS cloud fundamentals. No certifications claimed yet.</p>
+      <p><span class="now-label">Looking for</span>Junior roles in IT support, networking and cloud, in Cairo.</p>
+    </div>
     <nav class="links reveal" style="--d:.33s" aria-label="Contact">
-      <a class="btn" href="https://emyay-app.vercel.app/" target="_blank" rel="noopener">Live app<span aria-hidden="true">&#8599;</span></a>
+      <a class="btn magnetic" href="https://emyay-app.vercel.app/" target="_blank" rel="noopener">Live app<span aria-hidden="true">&#8599;</span></a>
       <a class="btn ghost" href="https://github.com/m7med3bnasser" target="_blank" rel="noopener">GitHub<span aria-hidden="true">&#8599;</span></a>
       <a class="btn ghost" href="https://www.linkedin.com/in/mohamed-abdelnasser-a27599255" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">&#8599;</span></a>
       <a class="btn ghost" href="mailto:mohamedabdelnasseraser@gmail.com">Email</a>
@@ -45,21 +50,19 @@
           <p class="work-index">01 / 04 &middot; Live</p>
           <h3>emyay <span class="ar">خدمات امياي</span></h3>
           <p class="work-sub">Village services, in one place</p>
-          <p>An installable web app that puts a whole village's everyday services in one place: doctors, pharmacies, restaurants, clinics, craftsmen, emergency numbers and local news. People submit news from their phones, an admin reviews it and publishes it, and a push notification goes out to everyone who installed the app. It keeps working offline once installed.</p>
-          <p>I designed and built it alone, and it is the app I keep shipping to: a daily card now shows prayer times and the day's dollar and gold prices, updating itself every morning.</p>
-          <ul class="facts">
-            <li>Arabic-first, right-to-left, built for phone screens</li>
-            <li>Installable PWA with offline support and push notifications</li>
-            <li>Admin panel for publishing news and managing listings</li>
-          </ul>
-          <p class="stack">HTML &middot; CSS &middot; JavaScript &middot; Firebase (Auth, Firestore) &middot; Supabase &middot; Service worker &amp; Web Push &middot; Vercel</p>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>A village's services are scattered across Facebook groups, WhatsApp forwards and word of mouth. There is no one place to find a plumber, a pharmacy that is open, or today's news.</dd></div>
+            <div><dt>What I built</dt><dd>An installable web app in Arabic, right to left, built for phones: a directory of local services, emergency numbers, and local news that villagers submit and an admin publishes with a push notification. A daily card shows prayer times and the day's dollar and gold prices, and updates itself every morning. It keeps working offline once installed.</dd></div>
+            <div><dt>Stack</dt><dd>HTML &middot; CSS &middot; JavaScript &middot; Firebase (Auth, Firestore) &middot; Supabase &middot; Service worker &amp; Web Push &middot; Vercel</dd></div>
+            <div><dt>Where it stands</dt><dd>Live at emyay-app.vercel.app and used by people in my village. I designed and built it alone, and it is the app I keep shipping to.</dd></div>
+          </dl>
           <p class="work-link"><a class="arrow" href="https://emyay-app.vercel.app/" target="_blank" rel="noopener">Open emyay-app.vercel.app<span aria-hidden="true">&#8599;</span></a></p>
         </div>
         <div class="work-shots">
-          <figure class="phone reveal-img">
+          <figure class="phone reveal-img" data-parallax="0.05">
             <img src="/img/emyay-home.webp" width="390" height="844" alt="emyay home screen: search, install button, and the daily card with prayer times, the dollar rate and gold prices." loading="lazy">
           </figure>
-          <figure class="phone second reveal-img" style="--d:.1s">
+          <figure class="phone second reveal-img" style="--d:.1s" data-parallax="0.09">
             <img src="/img/emyay-news.webp" width="390" height="844" alt="emyay news screen: filters for news, events and deaths, with a published post and reactions." loading="lazy">
           </figure>
         </div>
@@ -70,10 +73,12 @@
           <p class="work-index">02 / 04 &middot; Graduation project</p>
           <h3>Tructive</h3>
           <p class="work-sub">Driver behaviour monitoring &amp; fleet diagnostics</p>
-          <p>A Flutter app that reads live vehicle data over Bluetooth from an ELM327 OBD-II adapter: speed, RPM, throttle, fuel and coolant, plus the car's fault codes. It scores each trip and rates the driver on how risky the driving was. Built with an eight-person team, working in Agile sprints.</p>
-        </div>
-        <div class="work-side">
-          <p class="stack">Flutter &middot; Dart &middot; Bluetooth &amp; OBD-II (ELM327) &middot; Firebase</p>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Drivers and small fleets have no cheap way to see how a vehicle is actually being driven, or what its fault codes mean.</dd></div>
+            <div><dt>What I built</dt><dd>A Flutter app that reads live engine data over Bluetooth from an ELM327 OBD-II adapter, speed, RPM, throttle, fuel and coolant, plus the car's fault codes. It scores each trip and rates the driver on how risky the driving was.</dd></div>
+            <div><dt>Stack</dt><dd>Flutter &middot; Dart &middot; Bluetooth &amp; OBD-II (ELM327) &middot; Firebase</dd></div>
+            <div><dt>Outcome</dt><dd>Delivered as my graduation project, built with an eight-person team working in Agile sprints.</dd></div>
+          </dl>
         </div>
       </article>
 
@@ -82,10 +87,12 @@
           <p class="work-index">03 / 04 &middot; October 2023</p>
           <h3>News App</h3>
           <p class="work-sub">Cross-platform news reader</p>
-          <p>An Android and iOS app that pulls articles from a news API and presents them in a clean, scrollable feed. My first proper go at wiring a live API into a Flutter interface.</p>
-        </div>
-        <div class="work-side">
-          <p class="stack">Flutter &middot; REST API</p>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>Reading the news on a phone usually means an app that only exists on one platform, or a browser full of clutter.</dd></div>
+            <div><dt>What I built</dt><dd>One Flutter app for Android and iOS that pulls articles from a news API and renders them in a clean, scrollable feed, with the loading and error states handled.</dd></div>
+            <div><dt>Stack</dt><dd>Flutter &middot; REST API</dd></div>
+            <div><dt>Outcome</dt><dd>My first app wired to a live API, completed in October 2023.</dd></div>
+          </dl>
         </div>
       </article>
 
@@ -94,10 +101,12 @@
           <p class="work-index">04 / 04 &middot; September 2023</p>
           <h3>ToDo App</h3>
           <p class="work-sub">Tasks that stay in sync</p>
-          <p>A task manager with Firebase authentication and real-time sync, so the same list follows you between devices without a refresh.</p>
-        </div>
-        <div class="work-side">
-          <p class="stack">Flutter &middot; Firebase</p>
+          <dl class="case">
+            <div><dt>The problem</dt><dd>A task list that lives on one device is useless the moment you pick up another.</dd></div>
+            <div><dt>What I built</dt><dd>A Flutter task manager with Firebase authentication and real-time sync, so the same list follows you between devices without a refresh.</dd></div>
+            <div><dt>Stack</dt><dd>Flutter &middot; Firebase</dd></div>
+            <div><dt>Outcome</dt><dd>Completed in September 2023 and kept as a reference project.</dd></div>
+          </dl>
         </div>
       </article>
     </div>
@@ -208,22 +217,6 @@
     <p class="fine reveal">Hand-built with HTML and CSS. No template, no framework.</p>
   </div>
 </footer>
-<script>
-(function(){
-  var els=document.querySelectorAll('.reveal,.reveal-img');
-  var hero=document.querySelectorAll('.hero .reveal');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)){
-    els.forEach(function(e){e.classList.add('in');});
-    return;
-  }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
-    });
-  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  els.forEach(function(e){if(e.closest('.hero')){return;}io.observe(e);});
-})();
-</script>
+<script src="/motion.js"></script>
 </body>
 </html>

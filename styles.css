@@ -231,3 +231,65 @@ html:not(.js) .sec-head h2::after,.js .sec-head.in h2::after{transform:scaleX(1)
   .sec-head h2::after{transform:scaleX(1)!important}
   .phone:hover img{transform:none!important}
 }
+
+/* ---------- motion, second pass ---------- */
+.progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:60;
+  background:linear-gradient(90deg,var(--gold),#FFC752);
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform;
+}
+body{position:relative}
+.veil{
+  position:fixed;inset:-25%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(46% 38% at 22% 14%,rgba(15,76,69,.75),transparent 62%),
+    radial-gradient(40% 34% at 82% 32%,rgba(232,163,23,.09),transparent 64%),
+    radial-gradient(38% 30% at 60% 88%,rgba(15,76,69,.5),transparent 66%);
+  animation:drift 46s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  from{transform:translate3d(-2%,-1%,0) scale(1)}
+  to{transform:translate3d(3%,2%,0) scale(1.08)}
+}
+.hero-name .line{display:block;overflow:hidden;padding-bottom:.02em}
+.hero-name .line i{display:block;font-style:normal;transform:translateY(108%);animation:lineUp 1.15s cubic-bezier(.16,.86,.24,1) forwards}
+.hero-name .line:nth-child(1) i{animation-delay:.06s}
+.hero-name .line:nth-child(2) i{animation-delay:.16s}
+@keyframes lineUp{to{transform:translateY(0)}}
+html:not(.js) .hero-name .line i{transform:none}
+.js .section .reveal{transform:translateY(30px)}
+.js .reveal-img{transform:translateY(30px) scale(.97)}
+.phone{will-change:transform}
+.phone:hover img{transform:translateY(-5px) rotate(-1.2deg)}
+.phone.second:hover img{transform:translateY(-5px) rotate(1.2deg)}
+.btn.magnetic{transition:transform .25s cubic-bezier(.2,.7,.3,1),background .16s ease,border-color .16s ease}
+@media (prefers-reduced-motion:reduce){
+  .progress{transform:scaleX(1)!important}
+  .veil{animation:none!important}
+  .hero-name .line i{transform:none!important;animation:none!important}
+  .hero-name .line{overflow:visible}
+  .js .section .reveal,.js .reveal-img{transform:none!important}
+  .phone,.phone img{transform:none!important}
+}
+
+/* ---------- case studies + the "now" block ---------- */
+.now{margin:0 0 30px;max-width:40em;border-left:2px solid var(--gold);padding-left:16px}
+.now p{margin:0 0 6px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.now p:last-child{margin-bottom:0}
+.now-label{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold);margin-right:10px;
+}
+.case{display:grid;gap:14px;margin:0 0 18px;max-width:64ch}
+.case > div{display:grid;gap:3px}
+.case dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);transition:color .3s ease;
+}
+.case dd{margin:0;font-size:15.5px;line-height:1.62;color:#C6D5D1}
+.work:hover .case dt{color:var(--gold)}
+@media (min-width:820px){
+  .case > div{grid-template-columns:132px 1fr;gap:22px;align-items:start}
+  .case dt{padding-top:3px}
+  .work:not(.featured){grid-template-columns:minmax(0,1fr)}
+}
